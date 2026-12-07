@@ -2,6 +2,8 @@
 
 A small desktop HTTP client for inspecting the behavior of REST endpoints without installing a web development toolchain. Request headers and bodies remain editable while the response is presented in a separate, read-only workspace.
 
+![Request Desk running against its local example](docs/media/screenshot.png)
+
 ## Why this exists
 
 Backend development often requires inspecting the actual status code, headers and response payload instead of trusting a frontend's interpretation. Request Desk provides that feedback loop for local services and remote APIs. It is useful for diagnosing content-type mismatches, missing headers and unsuccessful requests before integrating an endpoint into another application.
@@ -10,9 +12,9 @@ The local example starts a real HTTP server on the loopback interface with an op
 
 ## Usage
 
-Build using `build.bat` or `sh build.sh` with JDK 17 or later. Open `run.bat` on Windows or run `sh run.sh` on Linux/macOS. Select a method, enter an HTTP or HTTPS URL, supply headers as `Name: value` lines and enter a text body if needed. Send the request to inspect the response. Save response text to a new file if desired.
+Open `run.bat` on Windows or run `sh run.sh` on Linux/macOS using Java 17 or later. Select a method, enter an HTTP or HTTPS URL, supply headers as `Name: value` lines and enter a text body if needed. Send the request to inspect the response. Save response text to a new file if desired.
 
-The local example button provides a safe endpoint for the first run. Stop the application to close its example server.
+The local example button provides a safe endpoint for the first run. Stop the application to close its example server. Recompile using `build.bat` or `sh build.sh` with a JDK.
 
 ## Architecture
 
@@ -40,7 +42,7 @@ The request is constructed from a snapshot of the fields, then executed off the 
 
 ## Files
 
-`src/main/java/Main.java` contains the UI and loopback example. `src/main/java/Engine.java` contains transport and the bounded body subscriber. Building generates `dist/app.jar`.
+`src/main/java/Main.java` contains the UI and loopback example. `src/main/java/Engine.java` contains transport and the bounded body subscriber. `dist/app.jar` is the compiled Java 17 executable. `docs/media` contains a real running screenshot.
 
 ## Verification
 
